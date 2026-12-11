@@ -25,7 +25,11 @@ Each entry: what you see, then what to do.
 
 ## Runtime and emulator
 
-- **`workflow` and `onSchedule` are stubs** in `indent app dev`: they return `{}` and never run.
+- **Run `indent app types` before looking for `indent.*` APIs.** `indent.sessions.start` (to
+  run LLM or long agent work from an app) and other `indent.*` operations are declared in
+  `integrations.d.ts`, not `index.d.ts`.
+- **`onSchedule` handlers don't tick on a timer in `indent app dev`.** Trigger them by hand with
+  `curl -s -X POST localhost:<port>/_schedules/<file>/<export>`.
 - **Connections drop after idle.** After about 16 minutes idle, calls can fail with a lost
   connection or 500s. Restart the dev server. The first call after a restart can be slow.
 - **Server code has no IANA time zones.** Most of `Intl` is excluded. Prefer a time field the
