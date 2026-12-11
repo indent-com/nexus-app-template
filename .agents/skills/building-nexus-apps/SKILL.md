@@ -19,7 +19,7 @@ The API reference is the SDK's declarations in `node_modules/@indent-com/nexus-s
 `index.d.ts` for server code, `react.d.ts` and `client.d.ts` for the UI. Run `indent app types`
 before writing server code so `integrations.d.ts` is on disk: it declares every connected
 integration (such as `MCP_Linear["acme"]`) and every `indent.*` operation (including
-`indent.sessions.start` and `indent.decisions`).
+`indent.sessions.start`).
 
 - [local-testing.md](local-testing.md): start `indent app dev`, call entrypoints, read the
   database, time calls, check the UI. Read it before running anything.
