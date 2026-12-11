@@ -48,7 +48,8 @@ integration (such as `MCP_Linear["acme"]`) and every `indent.*` operation (inclu
   done. Every entrypoint and handler has a 30 s limit. For recurring work, export
   `onSchedule("<5-field cron>", fn)` (optionally prefixed with `CRON_TZ=<IANA zone>`). For work
   that needs an agent or LLM, call `indent.sessions.start` (with an `output` JSON schema and an
-  `onSession` handler as `then`); those sessions inherit organization connections only.
+  `onSession` handler as `then`); those sessions inherit organization connections only, and deliver
+  structured results as `event.type === "output"` (`event.data`).
 - **No text-packing.** Don't pack rows into strings to get past an integration's size limit.
   Treat integration results as typed data.
 - **No personal installations.** Never point the app at one person's installation: every viewer

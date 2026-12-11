@@ -29,6 +29,10 @@ Each entry: what you see, then what to do.
   other `indent.*` operations are declared in `integrations.d.ts`, not `index.d.ts`.
 - **`onSchedule` handlers don't tick on a timer in `indent app dev`.** Trigger them by hand with
   `curl -s -X POST localhost:<port>/_schedules/<file>/<export>`.
+- **`onSession` gets both `"message"` and `"output"` events.** Final chat replies arrive as
+  `{ type: "message", text }` and structured `output` schema results arrive as
+  `{ type: "output", data }`. Guard on `if (event.type !== "output") return` so you don't handle the
+  same result twice.
 - **Connections drop after idle.** After about 16 minutes idle, calls can fail with a lost
   connection or 500s. Restart the dev server. The first call after a restart can be slow.
 - **Server code has no IANA time zones.** Most of `Intl` is excluded. Prefer a time field the
