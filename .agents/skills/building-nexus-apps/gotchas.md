@@ -25,9 +25,8 @@ Each entry: what you see, then what to do.
 
 ## Runtime and emulator
 
-- **Run `indent app types` before looking for `indent.*` APIs.** `indent.sessions.start` (to
-  run LLM or long agent work from an app) and other `indent.*` operations are declared in
-  `integrations.d.ts`, not `index.d.ts`.
+- **Run `indent app types` before looking for `indent.*` APIs.** `indent.sessions.start` and
+  other `indent.*` operations are declared in `integrations.d.ts`, not `index.d.ts`.
 - **`onSchedule` handlers don't tick on a timer in `indent app dev`.** Trigger them by hand with
   `curl -s -X POST localhost:<port>/_schedules/<file>/<export>`.
 - **Connections drop after idle.** After about 16 minutes idle, calls can fail with a lost

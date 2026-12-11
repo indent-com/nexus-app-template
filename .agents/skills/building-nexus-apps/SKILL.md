@@ -44,12 +44,11 @@ integration (such as `MCP_Linear["acme"]`) and every `indent.*` operation (inclu
 - **Explicit caching.** Either `cache.get` with a stated `freshFor`, or a `refresh` mutation that
   writes rows to the app's database and queries that read them. The UI shows when the data was
   loaded. Never serve stale data silently.
-- **Long work, LLMs, and schedules.** Never a browser loop that polls or calls a mutation until
-  it's done. Every entrypoint and handler has a 30 s limit. For recurring work, export
+- **Schedules and agent sessions.** Never a browser loop that polls or calls a mutation until it's
+  done. Every entrypoint and handler has a 30 s limit. For recurring work, export
   `onSchedule("<5-field cron>", fn)` (optionally prefixed with `CRON_TZ=<IANA zone>`). For work
-  that needs an LLM or takes longer than 30 s, start a child Indent session with
-  `indent.sessions.start` (passing an `output` JSON schema and an `onSession` handler as `then`)
-  instead of asking the user to connect an Anthropic or OpenAI key.
+  that needs an agent or LLM, call `indent.sessions.start` (with an `output` JSON schema and an
+  `onSession` handler as `then`); those sessions inherit organization connections only.
 - **No text-packing.** Don't pack rows into strings to get past an integration's size limit.
   Treat integration results as typed data.
 - **No personal installations.** Never point the app at one person's installation: every viewer
