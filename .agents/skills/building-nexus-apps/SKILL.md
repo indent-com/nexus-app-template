@@ -9,15 +9,17 @@ description:
 
 The app has three parts:
 
-- `server/`: queries and mutations, and the functions they call. A query is a read and a
-  mutation is a change; each answers at `/api/<file>/<export>`.
+- `server/`: queries, mutations, `onSchedule` cron handlers, `onSession` callbacks, and the
+  functions they call. Queries and mutations answer at `/api/<file>/<export>`; schedule handlers
+  can be triggered locally at `POST /_schedules/<file>/<export>`.
 - `migrations/`: the SQLite schema, as numbered SQL files.
 - `ui/`: a React app styled with Tailwind. It imports queries and mutations from `server/`.
 
 The API reference is the SDK's declarations in `node_modules/@indent-com/nexus-sdk/dist/`:
-`index.d.ts` for server code, `react.d.ts` and `client.d.ts` for the UI. Server code calls
-integrations through globals such as `MCP_Linear["acme"]`, typed in the `integrations.d.ts`
-that `indent app types` and `indent app dev` write.
+`index.d.ts` for server code, `react.d.ts` and `client.d.ts` for the UI. Run `indent app types`
+before writing server code so `integrations.d.ts` is on disk: it declares every connected
+integration (such as `MCP_Linear["acme"]`) and every `indent.*` operation (including
+`indent.sessions.start`).
 
 - [local-testing.md](local-testing.md): start `indent app dev`, call entrypoints, read the
   database, time calls, check the UI. Read it before running anything.
@@ -42,9 +44,12 @@ that `indent app types` and `indent app dev` write.
 - **Explicit caching.** Either `cache.get` with a stated `freshFor`, or a `refresh` mutation that
   writes rows to the app's database and queries that read them. The UI shows when the data was
   loaded. Never serve stale data silently.
-- **Long work runs in the backend.** Never a browser loop that calls a mutation until it's done.
-  Every call has 30 s. Work that can't fit belongs in a workflow, and `workflow` and `onSchedule`
-  don't run in `indent app dev` yet.
+- **Schedules and agent sessions.** Never a browser loop that polls or calls a mutation until it's
+  done. Every entrypoint and handler has a 30 s limit. For recurring work, export
+  `onSchedule("<5-field cron>", fn)` (optionally prefixed with `CRON_TZ=<IANA zone>`). For work
+  that needs an agent or LLM, call `indent.sessions.start` (with an `output` JSON schema and an
+  `onSession` handler as `then`); those sessions inherit organization connections only, and deliver
+  structured results as `event.type === "output"` (`event.data`).
 - **No text-packing.** Don't pack rows into strings to get past an integration's size limit.
   Treat integration results as typed data.
 - **No personal installations.** Never point the app at one person's installation: every viewer
@@ -59,7 +64,8 @@ that `indent app types` and `indent app dev` write.
 
 ## Done means
 
-- Every entrypoint called with curl, inputs and outputs as expected, each under 30 s cold.
+- Every entrypoint and `onSchedule` handler called with curl, inputs and outputs as expected,
+  each under 30 s cold.
 - The database holds what you expect (`indent app db`).
 - Every number's basis stated, and at least one reconciled against an independent source.
 - Light and dark screenshots that you looked at.

@@ -43,6 +43,14 @@ curl -s -X POST localhost:5173/api/notes/addNote \
 - Failures are `{"error":{"name","message","code"?,"stack"?}}`. The stack points at your files
   in `server/`.
 
+Trigger an `onSchedule` handler locally with a bare POST (no body or content-type needed):
+
+```sh
+curl -s -X POST localhost:5173/_schedules/<file>/<export>
+```
+
+It runs the handler once as the `indent` actor with a fresh tick key and returns `200 {"ok":true}`.
+
 ## Database
 
 From the app's folder, one statement per call:
