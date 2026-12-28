@@ -6,7 +6,8 @@ creates a new app from this starter,
 
 - `server/notes.ts`: the `notes` query and the `addNote` mutation.
 - `migrations/`: the database's schema, as numbered SQL files.
-- `ui/`: the page, a React app styled with Tailwind.
+- `ui/`: the page, a React app with the components of
+  [@indent-com/ui](https://www.npmjs.com/package/@indent-com/ui) and Tailwind.
 
 ## Commands
 

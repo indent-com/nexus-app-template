@@ -13,7 +13,7 @@ The app has three parts:
   functions they call. Queries and mutations answer at `/api/<file>/<export>`; schedule handlers
   can be triggered locally at `POST /_schedules/<file>/<export>`.
 - `migrations/`: the SQLite schema, as numbered SQL files.
-- `ui/`: a React app styled with Tailwind. It imports queries and mutations from `server/`.
+- `ui/`: a React app with `@indent-com/ui` components and Tailwind. It imports queries and mutations from `server/`.
 
 The API reference is the SDK's declarations in `node_modules/@indent-com/nexus-sdk/dist/`:
 `index.d.ts` for server code, `react.d.ts` and `client.d.ts` for the UI. Run `indent app types`
@@ -58,7 +58,8 @@ integration (such as `MCP_Linear["acme"]`) and every `indent.*` operation (inclu
 - **Say the basis of every number**: which days and time zone, and what is excluded. Label
   estimates.
 - **A finished UI.** Stat tiles for headline numbers, real charts, loading, empty and error
-  states for every read, and dark mode. Start from `ui/src/components.tsx` and Tailwind.
+  states for every read, and dark mode. Build it from the components in `@indent-com/ui`,
+  which include charts, and Tailwind.
 - **Test writes on your own objects.** Read freely; write only to something you created for the
   test, then clean it up.
 

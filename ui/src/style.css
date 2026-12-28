@@ -1,5 +1,4 @@
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
-
-:root {
-  color-scheme: light dark;
-}
+@import "@indent-com/ui/styles.css";
